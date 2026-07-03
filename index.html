@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emiliano Perez Pellicer — Electronic Systems Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Emiliano Perez Pellicer, Electronic Systems Engineering student at Conestoga College. Embedded systems, PCB design, analog electronics, computer vision.">
+<meta property="og:title" content="Emiliano Perez Pellicer — ESE Portfolio">
+<meta property="og:description" content="Hardware projects: AI wildlife tracker, Class-AB audio amplifier, RS-232 messaging system, LED matrix display, analog multimeter.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141B2A'/%3E%3Cpath d='M2 16 Q6 4 10 16 T18 16 T26 16 T30 16' stroke='%234CC38A' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">EPP</span>
+      <span class="brand-rev">PORTFOLIO · REV 2026.A</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-resume" href="assets/docs/Emiliano-Perez-Pellicer-Resume.pdf" download>Resume&nbsp;↓</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Electronic Systems Engineering · Conestoga College · Cambridge, ON</p>
+    <h1 class="hero-title">Emiliano<br>Perez&nbsp;Pellicer</h1>
+    <p class="hero-lede">I build electronics that are <em>measured, not assumed</em> — from breadboard prototypes and custom PCBs to bare-metal firmware and AI-driven control loops. Seeking a Fall&nbsp;2026 hardware/software role.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="assets/docs/Emiliano-Perez-Pellicer-Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+
+    <!-- Signature: real measured result from the audio amplifier project -->
+    <figure class="scope" aria-label="Oscilloscope capture: audio amplifier input and output traces">
+      <div class="scope-screen">
+        <svg id="scopeSvg" viewBox="0 0 800 240" preserveAspectRatio="none" role="img" aria-hidden="true">
+          <!-- graticule -->
+          <g class="grat">
+            <line x1="0" y1="120" x2="800" y2="120"/>
+            <line x1="400" y1="0" x2="400" y2="240"/>
+            <g class="grat-minor">
+              <line x1="80"  y1="0" x2="80"  y2="240"/><line x1="160" y1="0" x2="160" y2="240"/>
+              <line x1="240" y1="0" x2="240" y2="240"/><line x1="320" y1="0" x2="320" y2="240"/>
+              <line x1="480" y1="0" x2="480" y2="240"/><line x1="560" y1="0" x2="560" y2="240"/>
+              <line x1="640" y1="0" x2="640" y2="240"/><line x1="720" y1="0" x2="720" y2="240"/>
+              <line x1="0" y1="40"  x2="800" y2="40"/><line x1="0" y1="80"  x2="800" y2="80"/>
+              <line x1="0" y1="160" x2="800" y2="160"/><line x1="0" y1="200" x2="800" y2="200"/>
+            </g>
+          </g>
+          <path id="traceIn"  class="trace trace-in"  d="" fill="none"/>
+          <path id="traceOut" class="trace trace-out" d="" fill="none"/>
+        </svg>
+      </div>
+      <figcaption class="scope-readout">
+        <span class="ro ro-in">CH1&nbsp;IN&nbsp;170&nbsp;mV<sub>pk</sub></span>
+        <span class="ro ro-out">CH2&nbsp;OUT&nbsp;5.5&nbsp;V<sub>pk</sub></span>
+        <span class="ro">f&nbsp;750&nbsp;Hz</span>
+        <span class="ro ro-gain">A<sub>v</sub>&nbsp;×31.1</span>
+        <span class="ro-src">Measured — Audio Amplifier, 8&nbsp;Ω load, F2024</span>
+      </figcaption>
+    </figure>
+
+    <!-- Device summary -->
+    <div class="summary reveal">
+      <h2 class="summary-title">Device summary</h2>
+      <dl class="summary-grid">
+        <div><dt>Program</dt><dd>B.Eng. Electronic Systems Engineering, 2023 – present</dd></div>
+        <div><dt>Focus</dt><dd>Embedded systems · PCB design · Analog electronics</dd></div>
+        <div><dt>Current role</dt><dd>Research Assistant (Data Analyst), CISWP</dd></div>
+        <div><dt>Availability</dt><dd>Fall 2026 — hardware / software</dd></div>
+        <div><dt>Languages</dt><dd>English (IELTS C1) · Spanish (native)</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:eperezpellicer0231@conestogac.on.ca">eperezpellicer0231@conestogac.on.ca</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p class="section-sub">Six terms of engineering project work, newest first. Every figure below is my own hardware on the bench — reports and demos linked in each entry.</p>
+    </div>
+
+    <!-- K4L -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">F2025</span>
+        <span class="course">EECE 73205 · Project V</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>K4L — AI Wildlife Tracking Sentry</h3>
+          <p class="proj-lede">A non-invasive alternative to radio collars: an autonomous pan-tilt camera platform that detects animals with on-device AI and physically follows them — no tags, no EMF exposure for the subject.</p>
+          <ul class="proj-points">
+            <li>Raspberry Pi 5 + Hailo-8L accelerator (13 TOPS) running real-time object detection at up to <strong>90% confidence</strong></li>
+            <li>STM32F303RE motor controller programmed in bare-metal C — UART drivers, stepper &amp; servo control written at the register level</li>
+            <li>Two custom PCBs designed in Altium: electrical power system + on-board communications with USB-C-to-UART interface</li>
+            <li>3-way multi-MCU communication protocol; multithreaded Python control with mutex locks to eliminate race conditions</li>
+            <li>2-DOF tracking (pan stepper, tilt servos) closed around a software PI controller · <strong>$425 CAD</strong> total BOM</li>
+          </ul>
+          <div class="tags">
+            <span>C (bare-metal)</span><span>Python</span><span>Altium</span><span>Computer vision</span><span>STM32</span><span>Raspberry Pi 5</span><span>UART</span><span>Multithreading</span>
+          </div>
+          <div class="proj-links">
+            <a href="assets/docs/K4L-Final-Report.pdf" target="_blank" rel="noopener">Final report (PDF) →</a>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure class="tall">
+            <img src="assets/img/k4l-device.jpg" alt="K4L prototype: 3D-printed pan-tilt tower with Raspberry Pi camera and ribbon cable" loading="lazy">
+            <figcaption>Fig. 1 — K4L prototype, camera mast + Pi 5 enclosure</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/k4l-testing.jpg" alt="K4L platform tracking a person shown on the detection monitor" loading="lazy">
+            <figcaption>Fig. 2 — Live tracking test, platform locked on subject</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/k4l-detection.jpg" alt="Hailo detection app identifying a person with confidence score" loading="lazy" class="crop-h">
+            <figcaption>Fig. 3 — Hailo-8L detection output, person @ 83%</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- DC MOTOR PI -->
+    <article class="proj proj-compact reveal">
+      <div class="proj-meta">
+        <span class="term">2025</span>
+        <span class="course">Companion work · K4L program</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>DC Motor Characterization + PI Control</h3>
+          <p class="proj-lede">Estimated a DC motor's electrical and mechanical parameters from datasheet values and bench measurement, then designed and iteratively tuned a PI controller for speed regulation, torque and transient response — the control foundation later reused in K4L's tracking loop.</p>
+          <div class="tags">
+            <span>Control systems</span><span>PI tuning</span><span>MATLAB</span><span>Motor drive</span><span>Encoders</span>
+          </div>
+        </div>
+        <div class="proj-media proj-media-table">
+          <table class="spec-table">
+            <caption>Extracted motor constants (measured / derived)</caption>
+            <tr><th>K<sub>t</sub> torque constant</th><td>0.105 Nm/A</td></tr>
+            <tr><th>K<sub>e</sub> back-EMF constant</th><td>0.105 V·s/rad</td></tr>
+            <tr><th>R armature</th><td>22.4 Ω (measured)</td></tr>
+            <tr><th>L armature</th><td>33 mH</td></tr>
+            <tr><th>Gear ratio N</th><td>22.5 : 1</td></tr>
+            <tr><th>Stall current</th><td>0.370 A</td></tr>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- AUDIO AMP -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">F2024</span>
+        <span class="course">EECE 72405 · Project III</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>Discrete Class-AB Audio Amplifier</h3>
+          <p class="proj-lede">A full audio power amplifier built transistor by transistor — no op-amps, no modules: differential input stage with current mirror, common-emitter voltage stage with active load, V<sub>BE</sub>-multiplier bias, and a Darlington push-pull output driving an 8&nbsp;Ω speaker from a ±18&nbsp;V linear supply we also built.</p>
+          <ul class="proj-points">
+            <li>Measured voltage gain <strong>A<sub>v</sub> 31.1</strong> vs. 31.18 simulated — 0.3% deviation from design</li>
+            <li>5.5 V<sub>pk</sub> / 647 mA<sub>pk</sub> into 8 Ω · power gain <strong>≈ 60.9 dB</strong> · low crossover distortion</li>
+            <li>Diagnosed a PCB layout fault (split signal/speaker commons driving 30 V instead of 15 V) and fixed it with a continuity jumper</li>
+            <li>Short-circuit protection, constant-current sources and fusing analyzed stage by stage in the final report</li>
+          </ul>
+          <div class="tags">
+            <span>Analog design</span><span>BJT stages</span><span>Class-AB</span><span>Multisim</span><span>PCB debug</span><span>Soldering</span>
+          </div>
+          <div class="proj-links">
+            <a href="assets/docs/Audio-Amplifier-Final-Report.pdf" target="_blank" rel="noopener">Final report (PDF) →</a>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure class="span2">
+            <video controls preload="none" poster="assets/img/amp-video-poster.jpg">
+              <source src="assets/audio-amp-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>Fig. 4 — Amplifier demo, signal source → speaker (15 s)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/amp-scope.jpg" alt="Oscilloscope showing small yellow input sine and large green amplified output sine" loading="lazy">
+            <figcaption>Fig. 5 — Input (yellow) vs. output (green), R&amp;S RTB2004</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/amp-bench.jpg" alt="Lab bench with the amplifier boards, oscilloscope and signal generator" loading="lazy">
+            <figcaption>Fig. 6 — Test bench: PSU board, amp board, 8 Ω load</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- CMS -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">F2024</span>
+        <span class="course">Semester 3 · Coding project</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>CMS — Coded Messaging System</h3>
+          <p class="proj-lede">A serial messaging suite written in C/C++ that moves text, audio and images between machines over RS-232 — an exercise in doing a lot with a thin, unreliable pipe.</p>
+          <ul class="proj-points">
+            <li>Huffman and RLE <strong>compression</strong> to shrink payloads before transmission</li>
+            <li><strong>Encryption</strong> plus <strong>CRC error checking</strong> for integrity across the link</li>
+            <li>FIFO queue-based message storage, phonebook with sender IDs, record/playback audio menu</li>
+            <li>Multi-instance operation for individual point-to-point conversations</li>
+          </ul>
+          <div class="tags">
+            <span>C/C++</span><span>RS-232</span><span>Huffman</span><span>RLE</span><span>CRC</span><span>Data structures</span>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure class="span2">
+            <img src="assets/img/cms-app.jpg" alt="Visual Studio session with the CMS console main menu: record/play audio, queues, send and receive messages" loading="lazy">
+            <figcaption>Fig. 7 — CMS main menu running in the console, VS solution at left</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- LED DISPLAY -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">W2024</span>
+        <span class="course">EECE 71355 · Project II</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>SMART Rolling LED Display</h3>
+          <p class="proj-lede">A 6×24 LED matrix marquee designed, soldered and programmed from bare components in a two-person team — scrolling text, PWM brightness, and environment sensing.</p>
+          <ul class="proj-points">
+            <li>Row/column drive built from <strong>74HC595 shift registers</strong>, a 74LS138 3-bit demux, 74LS04 inverters and ZTX458 BJT drivers</li>
+            <li>Hand-soldered 144-LED matrix board; debugged and replaced faulty LEDs and a full rewiring pass</li>
+            <li>Arduino firmware for scrolling patterns and <strong>PWM brightness control</strong></li>
+            <li>Second phase integrated temperature and ambient-light sensors with hand-calculated signal conditioning</li>
+          </ul>
+          <div class="tags">
+            <span>Digital logic</span><span>Shift registers</span><span>Arduino</span><span>Soldering</span><span>Sensors</span><span>Multisim</span>
+          </div>
+          <div class="proj-links">
+            <a href="assets/docs/LED-Rolling-Display-Logbook.pdf" target="_blank" rel="noopener">Project logbook (PDF) →</a>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure>
+            <img src="assets/img/led-matrix-lit.jpg" alt="Green PCB with 6 by 24 red LED matrix lit up showing a pattern" loading="lazy">
+            <figcaption>Fig. 8 — Matrix board displaying pattern, PWM active</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/led-breadboard.jpg" alt="Breadboard with shift register ICs wired to the LED matrix and an Arduino" loading="lazy">
+            <figcaption>Fig. 9 — Drive electronics: '595s, demux, BJT rows</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- MULTIMETER -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">F2023</span>
+        <span class="course">EECE 71345 · Project I</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>Analog DC Multimeter</h3>
+          <p class="proj-lede">First-semester foundation project: a working multimeter designed around a bare 100&nbsp;µA meter movement, sized entirely by hand with Ohm's law, KVL and KCL — then verified range by range against a digital reference.</p>
+          <ul class="proj-points">
+            <li>Voltmeter (0–1 V / 0–10 V), ammeter (0–5 / 0–10 mA), ohmmeter (1 Ω – 1 MΩ) and a Hall-effect <strong>teslameter</strong></li>
+            <li>Series/shunt resistor networks calculated from R<sub>in</sub> = 2.483 kΩ and I<sub>CS</sub> = 0.1 mA</li>
+            <li>Range switching via rotary + DPDT switch matrix, all modes in one instrument</li>
+            <li>Verified accuracy with errors as low as <strong>0.48%</strong> against a digital multimeter</li>
+          </ul>
+          <div class="tags">
+            <span>Circuit analysis</span><span>Instrumentation</span><span>Multisim</span><span>Hall effect</span><span>Calibration</span>
+          </div>
+          <div class="proj-links">
+            <a href="assets/docs/Multimeter-Project-Report.pdf" target="_blank" rel="noopener">Project report (PDF) →</a>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure class="span2 fig-paper">
+            <img src="assets/img/mm-schematic.jpg" alt="Complete multimeter schematic with rotary switch, DPDT switches and resistor networks" loading="lazy">
+            <figcaption>Fig. 10 — Final multimeter schematic, all ranges + switching</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <p class="section-sub">Bill of materials — the tools these projects were actually built with.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h3>Programming</h3>
+        <ul><li>C / C++</li><li>Python</li><li>Java</li><li>MATLAB</li><li>R</li><li>VHDL</li><li>Assembly</li><li>FPGA development</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>ECAD / CAD</h3>
+        <ul><li>Altium Designer</li><li>NI Multisim</li><li>SolidWorks</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Electronics</h3>
+        <ul><li>Soldering &amp; rework</li><li>Logic ICs</li><li>Amplifiers</li><li>Multistage circuits</li><li>PI / PID control</li><li>Bench instruments</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Embedded &amp; tools</h3>
+        <ul><li>STM32 (bare-metal)</li><li>Raspberry Pi</li><li>Arduino</li><li>UART / RS-232</li><li>Git / GitHub</li><li>Multithreading</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+    <div class="exp-list reveal">
+      <article class="exp">
+        <div class="exp-when">May 2025 – Aug 2026</div>
+        <div class="exp-what">
+          <h3>Research Assistant (Data Analyst) — <span>Canadian Institute for Safety, Wellness &amp; Performance (CISWP)</span></h3>
+          <ul>
+            <li>Organized and processed biomechanics datasets supporting research deliverables and scientific publications</li>
+            <li>Automated data-cleaning and analysis workflows in R, MATLAB and Python, improving consistency across databases</li>
+            <li>Co-authored <strong>2 scientific papers</strong> on electromyography signal processing and marker-based motion capture</li>
+          </ul>
+        </div>
+      </article>
+      <article class="exp">
+        <div class="exp-when">May 2024 – Aug 2026</div>
+        <div class="exp-what">
+          <h3>Route Setter — <span>Core Climbing Gym, Cambridge ON</span></h3>
+          <ul><li>Support route-setting operations with quality-focused products that keep climbers coming back</li></ul>
+        </div>
+      </article>
+      <article class="exp">
+        <div class="exp-when">Apr 2022 – Dec 2022</div>
+        <div class="exp-what">
+          <h3>Volunteer — <span>TECHO México, Guadalajara</span></h3>
+          <ul><li>Supported logistics and fundraising for housing and community-development initiatives in Mexico's popular settlements</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>Let's talk hardware.</h2>
+      <p>Open to Fall 2026 hardware / embedded software roles. The fastest way to reach me:</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:eperezpellicer0231@conestogac.on.ca">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/emiliano-perez-pellicer" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Em2704" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="assets/docs/Emiliano-Perez-Pellicer-Resume.pdf" download>Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Emiliano Perez Pellicer</span>
+    <span class="footer-note">All photos, schematics and measurements are from my own project work.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
