@@ -1,6 +1,6 @@
 # Emiliano Perez Pellicer — Engineering Portfolio
 
-Personal portfolio website showcasing my Electronic Systems Engineering project work at Conestoga College — from a first-semester analog multimeter to K4L, an AI-driven wildlife tracking platform.
+Personal portfolio website showcasing my Electronic Systems Engineering project work at Conestoga College — from a first-semester analog multimeter to a CAN-bus smart elevator with camera gesture control.
 
 **Live site:** https://em2704.github.io/
 
@@ -9,7 +9,7 @@ Personal portfolio website showcasing my Electronic Systems Engineering project 
 | Section | Content |
 |---|---|
 | Hero | Animated oscilloscope signature drawn from my real audio-amplifier measurement (170 mV in → 5.5 V out, A<sub>v</sub> ×31.1) |
-| Projects | K4L AI tracking sentry · DC motor PI control · Class-AB audio amplifier · CMS RS-232 messaging · SMART rolling LED display · Analog multimeter |
+| Projects | Smart elevator (CAN-bus supervisory controller + gesture control) · K4L AI tracking sentry · DC motor PI control · Class-AB audio amplifier · CMS RS-232 messaging · SMART rolling LED display · Analog multimeter |
 | Skills | Programming, ECAD/CAD, electronics, embedded & tools |
 | Experience | CISWP research assistant, Core Climbing, TECHO México |
 | Docs | Downloadable project reports (PDF) and resume in `assets/docs/` |
@@ -23,6 +23,7 @@ js/main.js          — scope trace animation + scroll reveals
 assets/img/         — project photos extracted from my reports
 assets/docs/        — project report PDFs + resume
 assets/audio-amp-demo.mp4 — amplifier demo video (720p)
+assets/elevator-gesture-demo.mp4 — elevator gesture-control demo (portrait, 24 s)
 ```
 
 ## Adding a new project

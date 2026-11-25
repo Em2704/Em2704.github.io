@@ -6,7 +6,7 @@
 <title>Emiliano Perez Pellicer — Electronic Systems Engineering Portfolio</title>
 <meta name="description" content="Portfolio of Emiliano Perez Pellicer, Electronic Systems Engineering student at Conestoga College. Embedded systems, PCB design, analog electronics, computer vision.">
 <meta property="og:title" content="Emiliano Perez Pellicer — ESE Portfolio">
-<meta property="og:description" content="Hardware projects: AI wildlife tracker, Class-AB audio amplifier, RS-232 messaging system, LED matrix display, analog multimeter.">
+<meta property="og:description" content="Hardware projects: CAN-bus smart elevator with gesture control, AI wildlife tracker, Class-AB audio amplifier, RS-232 messaging system, LED matrix display, analog multimeter.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141B2A'/%3E%3Cpath d='M2 16 Q6 4 10 16 T18 16 T26 16 T30 16' stroke='%234CC38A' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,8 +96,48 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <p class="section-sub">Six terms of engineering project work, newest first. Every figure below is my own hardware on the bench — reports and demos linked in each entry.</p>
+      <p class="section-sub">Seven projects across six terms, newest first. Every figure below is my own hardware on the bench — reports and demos linked in each entry.</p>
     </div>
+
+    <!-- SMART ELEVATOR -->
+    <article class="proj reveal">
+      <div class="proj-meta">
+        <span class="term">S2026</span>
+        <span class="course">ESE · Project VI</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-text">
+          <h3>Smart Elevator — CAN-Bus Supervisory Controller + Gesture Control</h3>
+          <p class="proj-lede">A three-floor elevator run over a CAN bus of STM32 nodes, with a Raspberry Pi 5 supervisory controller linking the bus to a MySQL database and a web dashboard. I owned the supervisor's state machine, its CAN ↔ database bridge, and the final unique feature: calling the elevator by holding up 1, 2 or 3 fingers to a camera.</p>
+          <ul class="proj-points">
+            <li>Hand-gesture floor requests with MediaPipe on a Pi Camera Module 3 — 21 landmarks tracked at <strong>22.8 fps</strong> (1280×960), reaching the supervisor in <strong>≤ 300 ms</strong> with <strong>zero firmware changes</strong> to any node</li>
+            <li>Rotation-invariant finger counting plus a debounce latch (15-frame hold, 3 s cooldown, drift rejection), so each gesture sends exactly one request; non-blocking threaded DB writes keep the video loop smooth</li>
+            <li>C++ finite-state machine with tiered priority queues (in-car › hall call › website) and three operating modes on one core: Normal, Sabbath (autonomous shuttle) and Maintenance lockout · <strong>~1,840 lines</strong> in Phase II</li>
+            <li>Two-way CAN ↔ MariaDB bridge: every frame logged, position published on change, and web clicks validated and turned into CAN commands, so a click on the website moves the car</li>
+            <li>Measured the Hailo-8L accelerator before deciding against it (detector uses only 0.9 of 4 CPU cores); traced a latched servo-amplifier fault to misaligned IR limit sensors</li>
+          </ul>
+          <div class="tags">
+            <span>C++</span><span>Python</span><span>CAN bus</span><span>Raspberry Pi 5</span><span>STM32</span><span>MediaPipe</span><span>OpenCV</span><span>MySQL / MariaDB</span><span>PHP</span><span>State machines</span>
+          </div>
+        </div>
+        <div class="proj-media">
+          <figure class="tall">
+            <video controls muted playsinline preload="none" poster="assets/img/elev-video-poster.jpg">
+              <source src="assets/elevator-gesture-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>Fig. 1 — Gesture control run on the real elevator (24 s)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/elev-gesture.jpg" alt="Raspberry Pi preview window showing a raised index finger with MediaPipe hand landmarks, FPS counter and the status line 'GESTURE: 1 ARMED, sent floor 3'" loading="lazy">
+            <figcaption>Fig. 2 — 21-landmark hand overlay, 1 finger → request sent</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/elev-servo.jpg" alt="Close-up of the elevator's servo amplifier board and its DIP-switch configuration" loading="lazy">
+            <figcaption>Fig. 3 — Servo amplifier, limit-fault diagnosis</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
 
     <!-- K4L -->
     <article class="proj reveal">
@@ -126,15 +166,15 @@
         <div class="proj-media">
           <figure class="tall">
             <img src="assets/img/k4l-device.jpg" alt="K4L prototype: 3D-printed pan-tilt tower with Raspberry Pi camera and ribbon cable" loading="lazy">
-            <figcaption>Fig. 1 — K4L prototype, camera mast + Pi 5 enclosure</figcaption>
+            <figcaption>Fig. 4 — K4L prototype, camera mast + Pi 5 enclosure</figcaption>
           </figure>
           <figure>
             <img src="assets/img/k4l-testing.jpg" alt="K4L platform tracking a person shown on the detection monitor" loading="lazy">
-            <figcaption>Fig. 2 — Live tracking test, platform locked on subject</figcaption>
+            <figcaption>Fig. 5 — Live tracking test, platform locked on subject</figcaption>
           </figure>
           <figure>
             <img src="assets/img/k4l-detection.jpg" alt="Hailo detection app identifying a person with confidence score" loading="lazy" class="crop-h">
-            <figcaption>Fig. 3 — Hailo-8L detection output, person @ 83%</figcaption>
+            <figcaption>Fig. 6 — Hailo-8L detection output, person @ 83%</figcaption>
           </figure>
         </div>
       </div>
@@ -196,15 +236,15 @@
             <video controls preload="none" poster="assets/img/amp-video-poster.jpg">
               <source src="assets/audio-amp-demo.mp4" type="video/mp4">
             </video>
-            <figcaption>Fig. 4 — Amplifier demo, signal source → speaker (15 s)</figcaption>
+            <figcaption>Fig. 7 — Amplifier demo, signal source → speaker (15 s)</figcaption>
           </figure>
           <figure>
             <img src="assets/img/amp-scope.jpg" alt="Oscilloscope showing small yellow input sine and large green amplified output sine" loading="lazy">
-            <figcaption>Fig. 5 — Input (yellow) vs. output (green), R&amp;S RTB2004</figcaption>
+            <figcaption>Fig. 8 — Input (yellow) vs. output (green), R&amp;S RTB2004</figcaption>
           </figure>
           <figure>
             <img src="assets/img/amp-bench.jpg" alt="Lab bench with the amplifier boards, oscilloscope and signal generator" loading="lazy">
-            <figcaption>Fig. 6 — Test bench: PSU board, amp board, 8 Ω load</figcaption>
+            <figcaption>Fig. 9 — Test bench: PSU board, amp board, 8 Ω load</figcaption>
           </figure>
         </div>
       </div>
@@ -233,7 +273,7 @@
         <div class="proj-media">
           <figure class="span2">
             <img src="assets/img/cms-app.jpg" alt="Visual Studio session with the CMS console main menu: record/play audio, queues, send and receive messages" loading="lazy">
-            <figcaption>Fig. 7 — CMS main menu running in the console, VS solution at left</figcaption>
+            <figcaption>Fig. 10 — CMS main menu running in the console, VS solution at left</figcaption>
           </figure>
         </div>
       </div>
@@ -265,11 +305,11 @@
         <div class="proj-media">
           <figure>
             <img src="assets/img/led-matrix-lit.jpg" alt="Green PCB with 6 by 24 red LED matrix lit up showing a pattern" loading="lazy">
-            <figcaption>Fig. 8 — Matrix board displaying pattern, PWM active</figcaption>
+            <figcaption>Fig. 11 — Matrix board displaying pattern, PWM active</figcaption>
           </figure>
           <figure>
             <img src="assets/img/led-breadboard.jpg" alt="Breadboard with shift register ICs wired to the LED matrix and an Arduino" loading="lazy">
-            <figcaption>Fig. 9 — Drive electronics: '595s, demux, BJT rows</figcaption>
+            <figcaption>Fig. 12 — Drive electronics: '595s, demux, BJT rows</figcaption>
           </figure>
         </div>
       </div>
@@ -301,7 +341,7 @@
         <div class="proj-media">
           <figure class="span2 fig-paper">
             <img src="assets/img/mm-schematic.jpg" alt="Complete multimeter schematic with rotary switch, DPDT switches and resistor networks" loading="lazy">
-            <figcaption>Fig. 10 — Final multimeter schematic, all ranges + switching</figcaption>
+            <figcaption>Fig. 13 — Final multimeter schematic, all ranges + switching</figcaption>
           </figure>
         </div>
       </div>
@@ -320,7 +360,7 @@
     <div class="skills-grid reveal">
       <div class="skill-group">
         <h3>Programming</h3>
-        <ul><li>C / C++</li><li>Python</li><li>Java</li><li>MATLAB</li><li>R</li><li>VHDL</li><li>Assembly</li><li>FPGA development</li></ul>
+        <ul><li>C / C++</li><li>Python</li><li>Java</li><li>MATLAB</li><li>R</li><li>SQL / PHP</li><li>VHDL</li><li>Assembly</li><li>FPGA development</li></ul>
       </div>
       <div class="skill-group">
         <h3>ECAD / CAD</h3>
@@ -332,7 +372,7 @@
       </div>
       <div class="skill-group">
         <h3>Embedded &amp; tools</h3>
-        <ul><li>STM32 (bare-metal)</li><li>Raspberry Pi</li><li>Arduino</li><li>UART / RS-232</li><li>Git / GitHub</li><li>Multithreading</li></ul>
+        <ul><li>STM32 (bare-metal)</li><li>Raspberry Pi</li><li>Arduino</li><li>CAN bus</li><li>UART / RS-232</li><li>Git / GitHub</li><li>Multithreading</li><li>OpenCV / MediaPipe</li></ul>
       </div>
     </div>
   </div>

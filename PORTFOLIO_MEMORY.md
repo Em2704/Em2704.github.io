@@ -21,6 +21,7 @@ Emiliano Perez Pellicer (ESE student, Conestoga College, Fall 2026 co-op seeker)
 | `CMS Project.pptx` (1.6 GB) | Coded Messaging System (F2024) | App screenshot (`ppt/media/image23.png`) |
 | `ProjectV_K4L.pptx` + `ProjectV_K4L_FinalReport_EPP_F25.pdf` | K4L AI wildlife tracker (F2025, EECE 73205, w/ N. Kapuka) | Content + device/detection/testing photos |
 | `Emiliano Perez Pellicer_Resume_2026.pdf` | Resume | Device summary, skills, experience, DC-motor-PI project |
+| `..\Project VI\` (logbooks wk 9–14, `Phase II Individual work/*.pptx`, `Phase3_Individual_Contributions_EPP.pptx`, `Final Code Submission/ese_project_vi-main/`) | Smart elevator, CAN-bus supervisory controller + gesture control (S2026, ESE Project VI, w/ S. Toet, B. Kalezic) | Content; gesture still + demo clip from `assets/videos/emiliano/Unique_Feature _Pt3.mp4` (0–24 s, portrait crop, 360 px, ~1 MB); servo photo from `images/emiliano/Servo_Controller_Switch.jpg`. No final report PDF exists. |
 | `Final Presentation Co - Op, CISWP.pptx` | CISWP co-op | Not used visually; CISWP appears in Experience |
 
 ## Key design decisions
@@ -40,3 +41,4 @@ See README.md "Adding a new project" — copy an `<article class="proj reveal">`
 ## Update history
 
 - **2026-07-03** — Initial build and publish (all 6 projects, skills, experience, contact).
+- **2026-11-25** — Added Project VI smart elevator at top (Figs 1–3; later figs renumbered +3). Added `.tall video` CSS rule. Skills: CAN bus, SQL/PHP, OpenCV/MediaPipe.
