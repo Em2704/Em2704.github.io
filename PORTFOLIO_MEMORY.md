@@ -42,3 +42,4 @@ See README.md "Adding a new project" — copy an `<article class="proj reveal">`
 
 - **2026-07-03** — Initial build and publish (all 6 projects, skills, experience, contact).
 - **2026-11-25** — Added Project VI smart elevator at top (Figs 1–3; later figs renumbered +3). Added `.tall video` CSS rule. Skills: CAN bus, SQL/PHP, OpenCV/MediaPipe.
+- **2026-11-25 (later)** — Added website screenshots to Project VI (Fig. 4 dashboard from `videos/Phase-II/MLOM - Website Buttons.mov` @13 s, Fig. 5 CAN/position logs from `CAN Logging.mov` @27.5 s; browser bar cropped out to hide lab IP). Added `.proj-team` credit block (Sean Toet: STM32 floor/car firmware, web styling + login; Besart Kalezic: web floor-request interface, slider GUI). Later figs now 6–15.
